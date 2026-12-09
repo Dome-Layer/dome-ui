@@ -32,6 +32,8 @@ declare const domePreset: {
                 "dome-error": string;
                 "dome-error-subtle": string;
                 "dome-error-border": string;
+                "dome-success-solid": string;
+                "dome-error-solid": string;
             };
             fontFamily: {
                 sans: string[];

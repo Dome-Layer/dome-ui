@@ -67,3 +67,10 @@ describe.each([
     ).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe("filled status buttons", () => {
+  it.each(["--color-success-solid", "--color-error-solid"])("white passes on %s", (name) => {
+    expect(contrast(token(css, "--color-text-on-accent"), token(css, name))).toBeGreaterThanOrEqual(4.5);
+    expect(css.match(new RegExp(`${name}:`, "g"))).toHaveLength(1);
+  });
+});

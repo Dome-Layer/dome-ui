@@ -56,7 +56,9 @@ var domePreset = {
         "dome-warning-border": "var(--color-warning-border)",
         "dome-error": "var(--color-error)",
         "dome-error-subtle": "var(--color-error-subtle)",
-        "dome-error-border": "var(--color-error-border)"
+        "dome-error-border": "var(--color-error-border)",
+        "dome-success-solid": "var(--color-success-solid)",
+        "dome-error-solid": "var(--color-error-solid)"
       },
       fontFamily: {
         sans: [
