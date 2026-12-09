@@ -25,7 +25,7 @@ const variantStyles: Record<BadgeVariant, CSSProperties> = {
     background: "var(--color-error-subtle)",
   },
   accent: {
-    color: "var(--color-accent)",
+    color: "var(--color-text-accent)",
     borderColor: "var(--color-border-accent)",
     background: "var(--color-bg-accent)",
   },

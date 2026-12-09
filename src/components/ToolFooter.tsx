@@ -62,7 +62,7 @@ export function ToolFooter({ toolName, className, languages = false }: ToolFoote
             alignItems: "center",
             gap: 8,
             fontWeight: 600,
-            color: "var(--color-accent)",
+            color: "var(--color-text-accent)",
             textDecoration: "none",
             whiteSpace: "nowrap",
           }}
