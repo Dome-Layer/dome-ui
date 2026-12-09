@@ -1,4 +1,5 @@
-<!-- Snapshot of dome-docs brand/DESIGN_SYSTEM.md (v2.7, dome-docs 20b1b32), copied 2026-10-30 so sessions
+<!-- Snapshot of dome-docs brand/DESIGN_SYSTEM.md (v2.7, dome-docs 20b1b32), copied 2026-10-30, light status
+colours updated to v2.8 on 2026-12-09 so sessions
 working in this repo alone can read it. The canonical copy lives in the private dome-docs repo; when the
 two differ, dome-docs wins. Dashes were replaced by colons, commas or 'to' in this copy (house style). -->
 
@@ -178,13 +179,13 @@ Raw values only. Never reference primitives directly in components: always use s
   --color-focus-ring:       rgba(0, 128, 255, 0.25); /* keyboard focus ring: all interactive elements */
 
   /* Status */
-  --color-success:          #16A34A;
+  --color-success:          #15803D;   /* v2.8: was #16A34A, 3.2:1 on #FAFAFA */
   --color-success-subtle:   #F0FDF4;
   --color-success-border:   #86EFAC;
-  --color-warning:          #D97706;
+  --color-warning:          #B45309;   /* v2.8: was #D97706, 3.2:1 on white */
   --color-warning-subtle:   #FFFBEB;
   --color-warning-border:   #FCD34D;
-  --color-error:            #DC2626;
+  --color-error:            #B91C1C;   /* v2.8: was #DC2626, 4.4:1 on its own tint */
   --color-error-subtle:     #FEF2F2;
   --color-error-border:     #FCA5A5;
 }

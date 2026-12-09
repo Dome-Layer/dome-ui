@@ -63,15 +63,23 @@
      Only pure white passes on it (4.78:1). */
   --color-bar:              #0070E0;
 
+  /* Filled status buttons with white text (approve, reject), same in both themes: the dark
+     theme's status colours are text colours and fail under white (v1.9.0). White is 5.0:1 and
+     6.5:1 on them. */
+  --color-success-solid:    #15803D;
+  --color-error-solid:      #B91C1C;
+
   --color-focus-ring:       rgba(0, 128, 255, 0.25);
 
-  --color-success:          #16A34A;
+  /* Status colours are set as text on white, the subtle greys and their own subtle tint,
+     so they take the 700 step (4.6:1 or more on each; v1.9.0, was 600 at 3.0 to 4.4:1). */
+  --color-success:          #15803D;
   --color-success-subtle:   #F0FDF4;
   --color-success-border:   #86EFAC;
-  --color-warning:          #D97706;
+  --color-warning:          #B45309;
   --color-warning-subtle:   #FFFBEB;
   --color-warning-border:   #FCD34D;
-  --color-error:            #DC2626;
+  --color-error:            #B91C1C;
   --color-error-subtle:     #FEF2F2;
   --color-error-border:     #FCA5A5;
 

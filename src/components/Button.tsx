@@ -33,13 +33,13 @@ const variantStyles: Record<string, CSSProperties> = {
   },
   secondary: {
     background: "transparent",
-    color: "var(--color-accent)",
+    color: "var(--color-text-accent)",
     border: "1px solid var(--color-border-accent)",
     padding: "12px 24px",
   },
   ghost: {
     background: "transparent",
-    color: "var(--color-accent)",
+    color: "var(--color-text-accent)",
     padding: "8px 12px",
     textDecoration: "underline",
     textUnderlineOffset: 4,

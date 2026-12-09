@@ -1099,7 +1099,7 @@ function ToolFooter({ toolName, className, languages = false }) {
                   alignItems: "center",
                   gap: 8,
                   fontWeight: 600,
-                  color: "var(--color-accent)",
+                  color: "var(--color-text-accent)",
                   textDecoration: "none",
                   whiteSpace: "nowrap"
                 },
@@ -1159,7 +1159,7 @@ var variantStyles = {
     background: "var(--color-error-subtle)"
   },
   accent: {
-    color: "var(--color-accent)",
+    color: "var(--color-text-accent)",
     borderColor: "var(--color-border-accent)",
     background: "var(--color-bg-accent)"
   }
@@ -1209,13 +1209,13 @@ var variantStyles2 = {
   },
   secondary: {
     background: "transparent",
-    color: "var(--color-accent)",
+    color: "var(--color-text-accent)",
     border: "1px solid var(--color-border-accent)",
     padding: "12px 24px"
   },
   ghost: {
     background: "transparent",
-    color: "var(--color-accent)",
+    color: "var(--color-text-accent)",
     padding: "8px 12px",
     textDecoration: "underline",
     textUnderlineOffset: 4
