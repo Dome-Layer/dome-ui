@@ -69,6 +69,16 @@ interface ToolHeaderProps {
   currentPath?: string;
 }
 
+// Where the bar swaps the menu button for the full menu. Up to two links of the tool's own fit from
+// 768px in every language; a longer menu (the Governance Dashboard has five) needs up to 910px in
+// Dutch, so it waits for 1024px. Whole class names, because each tool's Tailwind build finds them by
+// scanning this package.
+const MAX_LINKS_AT_MD = 2;
+const FULL_MENU_FROM = {
+  md: { fullMenu: "hidden md:flex", compactMenu: "md:hidden" },
+  lg: { fullMenu: "hidden lg:flex", compactMenu: "lg:hidden" },
+};
+
 function DefaultLink(props: {
   href: string;
   children: ReactNode;
@@ -176,6 +186,7 @@ export function ToolHeader({
     ...(showHomeLink ? [{ label: homeText, href: homeHref, exact: true }] : []),
     ...navLinks.map((link) => ({ ...link, exact: false })),
   ];
+  const { fullMenu, compactMenu } = FULL_MENU_FROM[navItems.length > MAX_LINKS_AT_MD ? "lg" : "md"];
   const browserPath = useBrowserPath();
   const current = currentIndex(navItems, currentPath ?? browserPath);
 
@@ -213,7 +224,7 @@ export function ToolHeader({
         </div>
 
         {/* Desktop nav: the way back to the hub first, then the tool's own pages */}
-        <nav className="hidden md:flex items-center gap-4">
+        <nav className={clsx(fullMenu, "items-center gap-4")}>
           {isAuthenticated && showHubLink ? (
             <a href={hubHref} className="dome-navlink">
               <LayoutGrid size={15} strokeWidth={1.75} aria-hidden="true" />
@@ -285,7 +296,7 @@ export function ToolHeader({
         </nav>
 
         {/* Mobile cluster: theme toggle stays inline, the rest collapses */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className={clsx("flex items-center gap-2", compactMenu)}>
           <ThemeToggle locale={locale} />
           <button
             type="button"
@@ -310,10 +321,10 @@ export function ToolHeader({
             type="button"
             aria-hidden="true"
             tabIndex={-1}
-            className="dome-menu-backdrop"
+            className={clsx("dome-menu-backdrop", compactMenu)}
             onClick={() => setMenuOpen(false)}
           />
-          <div className="dome-mobile-panel md:hidden">
+          <div className={clsx("dome-mobile-panel", compactMenu)}>
             {isAuthenticated && showHubLink ? (
               <a
                 href={hubHref}

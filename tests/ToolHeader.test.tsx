@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import type { ComponentProps } from "react";
@@ -91,6 +92,58 @@ describe("ToolHeader, width", () => {
     const inner = container.querySelector("header > div");
     expect(inner?.className).toContain("w-full");
     expect(inner?.className).not.toContain("max-w-[1152px]");
+  });
+});
+
+describe("ToolHeader, where the full menu starts", () => {
+  const links = (n: number) =>
+    Array.from({ length: n }, (_, i) => ({ label: `Page ${i + 1}`, href: `/page-${i + 1}` }));
+
+  // Every part of the bar that shows or hides at the breakpoint, with the phone menu open.
+  function parts(container: HTMLElement) {
+    fireEvent.click(screen.getByRole("button", { name: /open menu/i }));
+    return {
+      full: container.querySelector("nav")!,
+      compact: [
+        screen.getByRole("button", { name: /close menu/i }).parentElement!,
+        container.querySelector(".dome-mobile-panel")!,
+        container.querySelector(".dome-menu-backdrop")!,
+      ],
+    };
+  }
+
+  it("is 768px for a short menu (Home and one link)", () => {
+    const { full, compact } = parts(renderHeader().container);
+    expect(full.classList.contains("md:flex")).toBe(true);
+    for (const el of compact) expect(el.classList.contains("md:hidden")).toBe(true);
+  });
+
+  it("is 1024px for a long menu, so its links never reach the logo", () => {
+    const { full, compact } = parts(renderHeader({ navLinks: links(4) }).container);
+    expect(full.classList.contains("lg:flex")).toBe(true);
+    expect(full.classList.contains("md:flex")).toBe(false);
+    for (const el of compact) {
+      expect(el.classList.contains("lg:hidden")).toBe(true);
+      expect(el.classList.contains("md:hidden")).toBe(false);
+    }
+  });
+
+  it("lets the phone menu scroll when it is taller than the screen", () => {
+    const css = readFileSync("src/components.css", "utf8");
+    const rule = css.match(/\n\.dome-mobile-panel \{([^}]*)\}/)?.[1] ?? "";
+    expect(rule).toContain("max-height: calc(100dvh - 4rem)");
+    expect(rule).toContain("overflow-y: auto");
+  });
+
+  it("counts Home, but not All tools, so signing in does not move it", async () => {
+    signIn();
+    const { container, unmount } = renderHeader({ navLinks: links(1) });
+    await screen.findByLabelText(/account/i);
+    expect(container.querySelector("nav")?.classList.contains("md:flex")).toBe(true);
+    unmount();
+
+    const second = renderHeader({ navLinks: links(2) });
+    expect(second.container.querySelector("nav")?.classList.contains("lg:flex")).toBe(true);
   });
 });
 
