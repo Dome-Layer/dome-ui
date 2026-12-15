@@ -261,3 +261,35 @@ export const BarPhoneLanguagesDark: Story = {
   ...BarPhoneLanguagesLight,
   decorators: [page("dark"), lang("it")],
 };
+
+/* ─── Long menu on a tablet ─────────────────────────────────────────────
+ * More than two links of the tool's own (the Governance Dashboard) keep the menu button until
+ * 1024px, so the links never reach the logo. Dutch is the longest language. */
+const tablet = { viewport: { value: "tablet", isRotated: false } };
+const longMenuArgs = {
+  toolName: "Governance Dashboard",
+  navLinks: [
+    { label: "Gebeurtenissen", href: "/events" },
+    { label: "Workflow", href: "/runs" },
+    { label: "Compliance", href: "/compliance" },
+    { label: "Exporteren", href: "/export" },
+  ],
+  currentPath: "/events",
+  languages: true,
+};
+
+export const BarLongMenuTabletLight: Story = {
+  args: longMenuArgs,
+  globals: tablet,
+  decorators: [page("light", "francesco@domelayer.com"), lang("nl")],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /menu openen/i }));
+    await expect(canvas.getByRole("link", { name: "Exporteren" })).toBeVisible();
+  },
+};
+
+export const BarLongMenuTabletDark: Story = {
+  ...BarLongMenuTabletLight,
+  decorators: [page("dark", "francesco@domelayer.com"), lang("nl")],
+};

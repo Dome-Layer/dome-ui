@@ -805,6 +805,11 @@ import {
 } from "react";
 import { LayoutGrid, Menu, X, LogOut } from "lucide-react";
 import { Fragment as Fragment3, jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+var MAX_LINKS_AT_MD = 2;
+var FULL_MENU_FROM = {
+  md: { fullMenu: "hidden md:flex", compactMenu: "md:hidden" },
+  lg: { fullMenu: "hidden lg:flex", compactMenu: "lg:hidden" }
+};
 function DefaultLink(props) {
   return /* @__PURE__ */ jsx6("a", { ...props });
 }
@@ -883,6 +888,7 @@ function ToolHeader({
     ...showHomeLink ? [{ label: homeText, href: homeHref, exact: true }] : [],
     ...navLinks.map((link) => ({ ...link, exact: false }))
   ];
+  const { fullMenu, compactMenu } = FULL_MENU_FROM[navItems.length > MAX_LINKS_AT_MD ? "lg" : "md"];
   const browserPath = useBrowserPath();
   const current = currentIndex(navItems, currentPath ?? browserPath);
   const handleSignIn = () => {
@@ -915,7 +921,7 @@ function ToolHeader({
             }),
             toolName ? /* @__PURE__ */ jsx6("span", { className: "dome-toolname", children: toolName }) : null
           ] }),
-          /* @__PURE__ */ jsxs4("nav", { className: "hidden md:flex items-center gap-4", children: [
+          /* @__PURE__ */ jsxs4("nav", { className: clsx(fullMenu, "items-center gap-4"), children: [
             isAuthenticated && showHubLink ? /* @__PURE__ */ jsxs4("a", { href: hubHref, className: "dome-navlink", children: [
               /* @__PURE__ */ jsx6(LayoutGrid, { size: 15, strokeWidth: 1.75, "aria-hidden": "true" }),
               hubText
@@ -972,7 +978,7 @@ function ToolHeader({
             languages ? /* @__PURE__ */ jsx6(LanguageMenu, {}) : null,
             /* @__PURE__ */ jsx6(ThemeToggle, { locale })
           ] }),
-          /* @__PURE__ */ jsxs4("div", { className: "flex items-center gap-2 md:hidden", children: [
+          /* @__PURE__ */ jsxs4("div", { className: clsx("flex items-center gap-2", compactMenu), children: [
             /* @__PURE__ */ jsx6(ThemeToggle, { locale }),
             /* @__PURE__ */ jsx6(
               "button",
@@ -996,11 +1002,11 @@ function ToolHeader({
           type: "button",
           "aria-hidden": "true",
           tabIndex: -1,
-          className: "dome-menu-backdrop",
+          className: clsx("dome-menu-backdrop", compactMenu),
           onClick: () => setMenuOpen(false)
         }
       ),
-      /* @__PURE__ */ jsxs4("div", { className: "dome-mobile-panel md:hidden", children: [
+      /* @__PURE__ */ jsxs4("div", { className: clsx("dome-mobile-panel", compactMenu), children: [
         isAuthenticated && showHubLink ? /* @__PURE__ */ jsxs4(
           "a",
           {
